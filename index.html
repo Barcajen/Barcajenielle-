@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas, With You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg,#071b16,#123b2c,#071b16);
+    font-family: Georgia,serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 14px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid #d5b66a;
+    border-radius: 25px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 10px 35px #0005;
+    position: relative;
+    z-index: 2;
+}
+
+.lights {
+    font-size: 30px;
+    margin-bottom: 15px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {filter: brightness(.8);}
+    to {filter: brightness(1.5);}
+}
+
+h1 {
+    color: #f5d78c;
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+h2 {
+    color: #f5d78c;
+    margin: 18px 0;
+}
+
+p {
+    line-height: 1.8;
+    color: #f7eee0;
+}
+
+.gift {
+    font-size: 100px;
+    margin: 25px;
+    cursor: pointer;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% {transform:translateY(-12px);}
+}
+
+button {
+    border: none;
+    border-radius: 25px;
+    padding: 13px 19px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 6px 3px;
+}
+
+.open-btn {
+    background: linear-gradient(45deg,#a51e2d,#d5a94c);
+    color: white;
+}
+
+#content {
+    display: none;
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(20px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin: 22px 0;
+}
+
+.option {
+    background: #174b36;
+    color: white;
+    border: 1px solid #d5b66a;
+}
+
+.option.active {
+    background: #a51e2d;
+}
+
+.message {
+    background: #fffaf0;
+    color: #354a3b;
+    border-radius: 18px;
+    padding: 22px 18px;
+    text-align: left;
+    line-height: 1.85;
+    font-size: 15px;
+    white-space: pre-line;
+    min-height: 230px;
+}
+
+.copy-btn {
+    background: #d5b66a;
+    color: #173326;
+    font-weight: bold;
+    margin-top: 15px;
+    padding: 13px 25px;
+}
+
+.note {
+    font-size: 13px;
+    color: #ddcfaa;
+    margin-top: 15px;
+}
+
+.footer {
+    color: #d5b66a;
+    font-size: 13px;
+    margin-top: 27px;
+    line-height: 1.8;
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: snowfall linear forwards;
+    z-index: 1;
+}
+
+@keyframes snowfall {
+    to {transform:translateY(110vh) rotate(360deg);}
+}
+
+.ending {
+    margin-top: 25px;
+    padding: 15px;
+    border-top: 1px solid #d5b66a;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="lights">✨ 🎄 ✨</div>
+
+    <h1>Merry Christmas ❤️</h1>
+
+    <p>
+        A little Christmas surprise for someone
+        who still has a special place in my heart.
+    </p>
+
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <p>There's something I want you to read...</p>
+
+    <button class="open-btn" onclick="openGift()">
+        Open Your Christmas Gift 💌
+    </button>
+
+    <div id="content">
+
+        <div style="font-size:35px;margin-bottom:15px">
+            🎄❤️🎄
+        </div>
+
+        <h2>For You, My Almost Forever 🥺</h2>
+
+        <p>
+            I made 5 little messages.
+            Choose whichever one you want to read.
+        </p>
+
+        <div class="options">
+
+            <button class="option active" onclick="showMessage(0,this)">
+                Option 1
+            </button>
+
+            <button class="option" onclick="showMessage(1,this)">
+                Option 2
+            </button>
+
+            <button class="option" onclick="showMessage(2,this)">
+                Option 3
+            </button>
+
+            <button class="option" onclick="showMessage(3,this)">
+                Option 4
+            </button>
+
+            <button class="option" onclick="showMessage(4,this)">
+                Option 5
+            </button>
+
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <button class="copy-btn" onclick="copyMessage()">
+            Copy Message 💌
+        </button>
+
+        <p class="note" id="status">
+            Choose your favorite message ❤️
+        </p>
+
+        <div class="ending">
+
+            <div style="font-size:40px">🎄🥹❤️</div>
+
+            <h2>One Little Wish...</h2>
+
+            <p>
+                If I could make one wish this Christmas,
+                it would be to spend another holiday
+                with you someday.
+
+                <br><br>
+
+                Not asking for anything right away.
+                I just hope we can find our way
+                back to each other, if we both want to.
+            </p>
+
+            <h1 style="margin-top:20px">
+                Merry Christmas & Happy New Year! ❤️
+            </h1>
+
+            <p>
+                You are still someone I'd love
+                to share these moments with.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Made with love, especially for you.
+        <br>
+        December 24-25 🎄
+    </div>
+
+</div>
+
+<script>
+
+const messages = [
+
+`Merry Christmas! 🎄❤️
+
+Alam mo, naalala kita ngayong Pasko. I kinda miss our old bonding, yung simpleng kwentuhan, tawanan, and everything we used to do.
+
+Honestly, ikaw pa rin yung gusto kong makasama ngayong Christmas and New Year. Hindi ko alam kung possible pa, pero sana someday.
+
+Anyway, I hope you're happy and doing well. Baka naman pwedeng mag-usap ulit tayo? Promise, hindi naman ako mangungulit... unless cute yung reply mo. HAHAHA. ❤️`,
+
+`Merry Christmas, Lovey! 🎄🥺
+
+I hope you're enjoying your Christmas. Honestly, I wish things were still like before, yung tayo pa yung magkasama sa mga special occasions.
+
+I miss our bonding, our random conversations, and even the little things that used to make my day.
+
+If I could choose someone to spend Christmas and New Year with, ikaw pa rin talaga. I know things aren't the same anymore, but a part of me still hopes we can talk again and maybe give ourselves another chance.
+
+No pressure, okay? Gusto lang talaga kitang batiin and let you know that you're still special to me.
+
+Merry Christmas! Don't forget to smile. Bawal sad girl/boy ngayong Pasko. HAHAHA. ❤️`,
+
+`Merry Christmas! ❤️🎄
+
+I don't know if you still think about the memories we shared, but I still remember them sometimes.
+
+I miss the way we used to talk, yung random updates, kulitan, and even those simple moments na hindi naman kailangan ng special occasion para maging happy.
+
+Ngayong Pasko, na-realize ko na ikaw pa rin pala yung gusto kong makasama sa mga ganitong moments. Even sa New Year, ikaw pa rin yung naiisip kong gusto kong kausap habang naghihintay ng bagong taon.
+
+I know I made mistakes, and I know we can't just pretend that nothing happened. But if there's still a chance for us to start talking again, I'd genuinely like that.
+
+I'm not asking you to forget everything. I just hope we can get to know each other again, slowly and without pressure.
+
+And if ever you still have a little space for me, I'd be happy to be part of your life again.
+
+Merry Christmas. I hope you're doing okay. ❤️`,
+
+`Merry Christmas to you! 🎄❤️
+
+Funny how Christmas can make you remember someone you thought you'd already gotten used to missing.
+
+I was thinking about our old bonding, our random talks, the laughs, and those little moments that somehow became some of my favorite memories.
+
+And honestly, if I could spend Christmas and New Year with one person, I'd still choose you.
+
+I know we're not together anymore, and I respect where we are right now. I just don't want to hide the fact that I still miss you.
+
+Maybe we don't need to rush anything. Maybe we can start with a simple hi, a little conversation, and see where things go.
+
+I would love to have another chance with you someday, but I also want it to happen because we both genuinely want it.
+
+For now, enjoy your Christmas, eat a lot, and don't forget me when you see good food. HAHAHA. ❤️`,
+
+`Merry Christmas, my favorite person. 🥺❤️
+
+I know this message might be unexpected, but Christmas made me think about the people who once made my days more special, and of course, you came to mind.
+
+I miss our old bonding. I miss those random conversations, the simple updates, the laughter, and the feeling of having someone to share even the smallest things with.
+
+Sometimes I wish I could go back to those moments, not to change everything, but just to experience them one more time.
+
+If I'm being honest, you're still the person I'd want beside me this Christmas and New Year. I know we have our own stories now, and I can't expect things to go back to how they were overnight.
+
+But if life gives us another opportunity, I'd love to try again. Not the same relationship with the same mistakes, but something healthier, more understanding, and more mature.
+
+I don't want to pressure you or make you feel like you owe me another chance. I just want to be honest about what my heart still wishes for.
+
+If you're comfortable, maybe we can start talking again. No expectations, no rushing, just two people trying to reconnect.
+
+Whatever happens, I genuinely hope you have a beautiful Christmas and a peaceful New Year.
+
+And if I could make one Christmas wish, it would still be to share another holiday with you someday.
+
+Take care always. You still mean a lot to me. ❤️🎄`
+];
+
+let selected = 0;
+
+function openGift() {
+
+    document.getElementById("content").style.display = "block";
+
+    document.querySelector(".gift").innerHTML = "💝";
+
+    document.querySelector(".gift").style.animation = "none";
+
+    document.querySelector(".open-btn").style.display = "none";
+
+    showMessage(0,document.querySelector(".option"));
+
+    document.getElementById("content").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+}
+
+function showMessage(index,button) {
+
+    selected = index;
+
+    document.getElementById("message").textContent =
+        messages[index];
+
+    document.querySelectorAll(".option").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.getElementById("status").textContent =
+        "Option " + (index+1) + " selected ❤️";
+}
+
+function copyMessage() {
+
+    const text = messages[selected];
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+            document.getElementById("status").textContent =
+                "Message copied! Ready for Messenger ❤️";
+        }).catch(() => fallbackCopy(text));
+    } else {
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text) {
+
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+
+    try {
+        document.execCommand("copy");
+        document.getElementById("status").textContent =
+            "Message copied! ❤️";
+    } catch(e) {
+        document.getElementById("status").textContent =
+            "Please select and copy the message.";
+    }
+
+    area.remove();
+}
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random()*100 + "vw";
+    snow.style.fontSize = (10+Math.random()*15) + "px";
+    snow.style.animationDuration = (4+Math.random()*6) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(),10000);
+}
+
+setInterval(createSnow,300);
+
+</script>
+
+</body>
+</html>
